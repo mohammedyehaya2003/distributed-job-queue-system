@@ -17,10 +17,12 @@ const reportWorker = new Worker(
     console.log(`Report Job ${job.data.id} marked as COMPLETED`);
   },
   {
-    connection: {
-      host: "127.0.0.1",
-      port: 6379,
-    },
+   connection: {
+  host: process.env.REDIS_HOST,
+  port: Number(process.env.REDIS_PORT),
+  password: process.env.REDIS_PASSWORD,
+  tls: {},
+},
   }
 );
 
