@@ -1,28 +1,47 @@
-# Distributed Job Queue System
+# Distributed Job Queue System (Backend)
 
-## Project Overview
+## Overview
 
-A distributed job queue system built to process background tasks asynchronously using queues and workers.
+A scalable distributed job queue system built using Node.js, Express, PostgreSQL, Redis, and BullMQ.
 
-The system supports multiple job types, retry mechanisms, rate limiting, request validation, analytics, and real-time monitoring.
+The system processes background tasks asynchronously through dedicated workers and queues, providing reliable job execution, retry mechanisms, analytics, and monitoring capabilities.
 
-This project demonstrates backend engineering concepts including asynchronous processing, worker architecture, queue management, reliability, and scalability.
+This project demonstrates core backend engineering concepts such as queue-based architectures, worker processing, fault tolerance, validation, rate limiting, and distributed system design.
 
 ---
 
 ## Features
 
-- Job Queue Management
-- Worker-Based Processing
-- Email Jobs
-- Report Jobs
-- Image Jobs
-- Retry Mechanism
-- Request Validation
-- Rate Limiting
-- Analytics API
-- PostgreSQL Integration
-- Redis & BullMQ Integration
+### Queue Management
+- Asynchronous job processing
+- BullMQ-based queue architecture
+- Redis-backed job storage
+
+### Worker Processing
+- Email Worker
+- Report Worker
+- Image Worker
+
+### Reliability
+- Automatic retry mechanism
+- Failure tracking
+- Status management
+
+### Security & Validation
+- Request validation using Express Validator
+- API rate limiting
+- Error handling
+
+### Monitoring & Analytics
+- Job statistics API
+- Success rate tracking
+- Failure rate tracking
+- Dashboard integration
+
+### Database Integration
+- PostgreSQL for persistent job storage
+- Job status updates
+- Analytics data management
 
 ---
 
@@ -44,38 +63,22 @@ PostgreSQL Update
 ↓
 Analytics API
 ↓
-Dashboard
+Frontend Dashboard
 
 ---
 
-## Technology Stack
+## Tech Stack
 
 ### Backend
-
 - Node.js
 - Express.js
 - PostgreSQL
 - Redis
 - BullMQ
 
-### Security & Validation
-
+### Validation & Security
 - Express Validator
 - Express Rate Limit
-
----
-
-## Project Structure
-
-src/
-├── config/
-├── controllers/
-├── db/
-├── middleware/
-├── queues/
-├── routes/
-├── services/
-├── workers/
 
 ---
 
@@ -85,11 +88,11 @@ src/
 
 POST /jobs
 
-### Get Jobs
+### Get All Jobs
 
 GET /jobs
 
-### Get Statistics
+### Get Analytics
 
 GET /stats
 
@@ -97,17 +100,30 @@ GET /stats
 
 ## Job Processing Flow
 
-1. Client submits a job.
-2. API validates request.
-3. Job is added to BullMQ queue.
-4. Worker picks up job.
-5. Worker processes task.
-6. Status is updated in PostgreSQL.
-7. Dashboard displays updated information.
+1. User submits a job request.
+2. Request is validated.
+3. Job is pushed into BullMQ.
+4. Redis stores the queue.
+5. Worker processes the job.
+6. Job status is updated in PostgreSQL.
+7. Dashboard displays updated analytics.
 
 ---
 
-## Installation & Setup
+## Project Structure
+
+src/
+├── config/
+├── controllers/
+├── middleware/
+├── queues/
+├── routes/
+├── services/
+├── workers/
+
+---
+
+## Installation
 
 ### Clone Repository
 
@@ -123,7 +139,7 @@ npm install
 
 ### Configure Environment Variables
 
-Create a `.env` file.
+Create a `.env` file:
 
 ```env
 PORT=5000
@@ -132,9 +148,9 @@ DB_USER=your_user
 DB_PASSWORD=your_password
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=distributed_job_queue
+DB_NAME=distributed_job_queue_db
 
-REDIS_HOST=localhost
+REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
 ```
 
@@ -144,42 +160,30 @@ REDIS_PORT=6379
 npm run dev
 ```
 
-### Start Worker
+### Start Workers
 
 ```bash
 node src/workers/emailWorker.js
+node src/workers/reportWorker.js
+node src/workers/imageWorker.js
 ```
-
----
-
-## Environment Variables
-
-| Variable | Description |
-|-----------|-------------|
-| PORT | Server Port |
-| DB_USER | PostgreSQL User |
-| DB_PASSWORD | PostgreSQL Password |
-| DB_HOST | PostgreSQL Host |
-| DB_PORT | PostgreSQL Port |
-| DB_NAME | PostgreSQL Database |
-| REDIS_HOST | Redis Host |
-| REDIS_PORT | Redis Port |
 
 ---
 
 ## Future Improvements
 
 - Authentication & Authorization
-- User-Specific Job History
+- User-specific Job History
 - Docker Support
 - Kubernetes Deployment
 - Distributed Worker Scaling
+- Cloud Deployment
 - Advanced Monitoring
 
 ---
 
 ## Author
 
-Yahya
+**Yahya**
 
-Backend-focused distributed systems project demonstrating asynchronous job processing, worker architecture, queue management, retries, validation, analytics, and monitoring.
+Backend-focused distributed systems project demonstrating asynchronous processing, worker architecture, queue management, retries, validation, analytics, and monitoring.
